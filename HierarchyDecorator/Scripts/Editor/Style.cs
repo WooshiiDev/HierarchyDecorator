@@ -88,10 +88,11 @@ namespace HierarchyDecorator
             ToolbarButtonResizable = new GUIStyle(ToolbarButtonLeft)
             {
                 fixedWidth = 0,
+#if UNITY_2019_3_OR_NEWER
                 fixedHeight = 0,
-                
-                stretchHeight = true,
-
+#else
+                fixedHeight = 15,
+#endif
                 alignment = TextAnchor.MiddleCenter
             };
 
@@ -198,11 +199,7 @@ namespace HierarchyDecorator
                 margin = new RectOffset(1, 1, 1, 1)
             };
 
-#if UNITY_2019_3_OR_NEWER
-            LargeButtonSmallTextStyle = new GUIStyle (EditorStyles.helpBox)
-#else
             LargeButtonSmallTextStyle = new GUIStyle(EditorStyles.miniButton)
-#endif
             {
                 fixedHeight = 32f,
                 fontSize = 12,
