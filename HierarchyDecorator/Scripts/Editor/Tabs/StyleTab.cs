@@ -150,7 +150,7 @@ namespace HierarchyDecorator
                 Rect deletionRect = GetElementDeleteRect (rect);
              
                 GUIContent content = new GUIContent ("X");
-                if (GUI.Button(deletionRect, content, Style.ToolbarButtonResizable))
+                if (GUI.Button(deletionRect, content, Style.ToolbarButtonCentered))
                 {
                     serializedStyles.DeleteArrayElementAtIndex (index);
                     return;

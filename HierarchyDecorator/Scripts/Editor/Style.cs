@@ -42,7 +42,7 @@ namespace HierarchyDecorator
 
         public static readonly GUIStyle ToolbarNoSpace;
         public static readonly GUIStyle ToolbarButtonLeft;
-        public static readonly GUIStyle ToolbarButtonResizable;
+        public static readonly GUIStyle ToolbarButtonCentered;
 
         // --- Widgets
 
@@ -78,21 +78,20 @@ namespace HierarchyDecorator
 
 #if UNITY_2019_3_OR_NEWER
             ToolbarButtonLeft = new GUIStyle("ToolbarButtonLeft")
-#else
-            ToolbarButtonLeft = new GUIStyle("ToolbarButton")
-#endif
             {
+                fixedHeight = 0,
                 alignment = TextAnchor.MiddleLeft,
             };
-
-            ToolbarButtonResizable = new GUIStyle(ToolbarButtonLeft)
-            {
-                fixedWidth = 0,
-#if UNITY_2019_3_OR_NEWER
-                fixedHeight = 0,
 #else
-                fixedHeight = 15,
+            ToolbarButtonLeft = new GUIStyle("ToolbarButton")
+            {
+                fixedHeight = 16,
+                alignment = TextAnchor.MiddleLeft,
+            };
 #endif
+
+            ToolbarButtonCentered = new GUIStyle(ToolbarButtonLeft)
+            {
                 alignment = TextAnchor.MiddleCenter
             };
 

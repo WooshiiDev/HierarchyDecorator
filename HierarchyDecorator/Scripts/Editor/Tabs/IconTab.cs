@@ -391,7 +391,7 @@ namespace HierarchyDecorator
             searchText = EditorGUILayout.TextField(searchText, Style.ToolbarTextField);
 
             bool isExcluded = groupNames[categoryIndex] == "Excluded";
-            if (GUILayout.Button(Labels.ENABLE_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.ENABLE_LABEL, Style.ToolbarButtonCentered))
             {
                 foreach (IconInfo icon in icons)
                 {
@@ -408,7 +408,7 @@ namespace HierarchyDecorator
                 }
             }
 
-            if (GUILayout.Button(Labels.DISABLE_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.DISABLE_LABEL, Style.ToolbarButtonCentered))
             {
                 foreach (IconInfo icon in icons)
                 {
@@ -822,7 +822,7 @@ namespace HierarchyDecorator
                     }
                 }
 
-                if (GUILayout.Button(Labels.DELETE_COMPONENT_LABEL, Style.ToolbarButtonResizable, GUILayout.Width(deleteWidth)))
+                if (GUILayout.Button(Labels.DELETE_COMPONENT_LABEL, Style.ToolbarButtonCentered, GUILayout.Width(deleteWidth)))
                 {
                     group.Remove(component);
                     EditorUtility.SetDirty(settings);
@@ -836,7 +836,7 @@ namespace HierarchyDecorator
         {
             Rect buttonRect = EditorGUILayout.BeginHorizontal();
 
-            if (GUILayout.Button(Labels.ADD_GROUP_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.ADD_GROUP_LABEL, Style.ToolbarButtonCentered))
             {
                 // Create new group
 
