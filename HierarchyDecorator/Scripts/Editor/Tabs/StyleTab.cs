@@ -87,12 +87,16 @@ namespace HierarchyDecorator
         {
             rect = GetReorderableFooterRect (rect);
 
+            GUIStyle style = EditorStyles.miniButton;
+#if UNITY_2019_3_OR_NEWER
             Handles.BeginGUI ();
             Handles.DrawSolidRectangleWithOutline (rect, Color.clear, OUTLINE_COLOR);
             Handles.EndGUI ();
 
-            // Draw optionals
-            if (GUI.Button (rect, "Add New Style", Style.CenteredBoldLabel))
+            style =  Style.CenteredBoldLabel;
+#endif
+
+            if (GUI.Button (rect, "Add New Style", style))
             {
                 CreateNewStyle();
             }
@@ -130,7 +134,7 @@ namespace HierarchyDecorator
                 {
                     // Draw the background
 
-                    GUI.Box (settingsRect, "");
+                    GUI.Box (settingsRect, string.Empty);
 
                     // Add some padding to the rect to fit it into the box
 
@@ -146,7 +150,7 @@ namespace HierarchyDecorator
                 Rect deletionRect = GetElementDeleteRect (rect);
              
                 GUIContent content = new GUIContent ("X");
-                if (GUI.Button(deletionRect, content, Style.CenteredBoldLabel))
+                if (GUI.Button(deletionRect, content, Style.ToolbarButtonCentered))
                 {
                     serializedStyles.DeleteArrayElementAtIndex (index);
                     return;
@@ -163,11 +167,16 @@ namespace HierarchyDecorator
 
         private void DrawElementBackground(Rect rect, int index, bool isActive, bool isFocused)
         {
+            Rect side = GetElementRightSpacerRect(rect);
             rect = GetElementSpacerRect (rect);
-            GUIHelper.LineSpacer (rect, OUTLINE_COLOR);
 
+            GUIHelper.LineSpacer (rect, OUTLINE_COLOR);
             rect.y += rect.height;
             GUIHelper.LineSpacer (rect, OUTLINE_COLOR);
+
+            GUIHelper.LineSpacer(side, OUTLINE_COLOR, side.height);
+            side.x = rect.xMax;
+            GUIHelper.LineSpacer(side, OUTLINE_COLOR, side.height);
         }
 
         private void DrawNoElements(Rect rect)
@@ -314,7 +323,7 @@ namespace HierarchyDecorator
             rect = GetElementBaseRect (rect);
 
             rect.y += EditorGUIUtility.singleLineHeight;
-            rect.height -= EditorGUIUtility.singleLineHeight - 2f;
+            rect.height -= EditorGUIUtility.singleLineHeight - 1f;
 
             return rect;
         }
@@ -392,14 +401,20 @@ namespace HierarchyDecorator
             return rect;
         }
 
+        private Rect GetElementRightSpacerRect(Rect rect)
+        {
+            rect = GetElementSpacerRect(rect);
+            rect.width = 1;
+            rect.height += 1;
+            return rect;
+        }
+
         private Rect GetElementDeleteRect(Rect rect)
         {
             rect = GetElementStyleRect (rect);
         
-            float newWidth = rect.x;
-
             rect.x += rect.width;
-            rect.width = newWidth;
+            rect.width = 32f;
 
             return rect;
         }
