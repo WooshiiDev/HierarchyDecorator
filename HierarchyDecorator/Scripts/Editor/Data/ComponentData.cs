@@ -65,7 +65,7 @@ namespace HierarchyDecorator
 
         [SerializeField] private bool showMissingScriptWarning = true;
         [SerializeField] private DisplayMode showAll = DisplayMode.Unity | DisplayMode.Custom;
-        [SerializeField] private bool stackDuplicateIcons;
+        [SerializeField] private bool stackDuplicateIcons = false;
 
         [SerializeField] private ComponentGroup[] unityGroups = new ComponentGroup[0];
 
@@ -172,8 +172,12 @@ namespace HierarchyDecorator
         {
             if (allTypes.Length == 0)
             {
+#if UNITY_2019_3_OR_NEWER
                 allTypes = TypeCache.GetTypesDerivedFrom(typeof(Component))
-                    .Where(t => t.Assembly.FullName.StartsWith("Unity") && !t.IsAbstract)
+#else
+                allTypes = ReflectionUtility.GetSubTypesFromAssemblies(typeof(Component))
+#endif
+                .Where(t => t.Assembly.FullName.StartsWith("Unity") && !t.IsAbstract)
                     .OrderBy(t => t.Name)
                     .ToArray();
             }
