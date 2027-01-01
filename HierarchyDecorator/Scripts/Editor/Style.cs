@@ -42,7 +42,7 @@ namespace HierarchyDecorator
 
         public static readonly GUIStyle ToolbarNoSpace;
         public static readonly GUIStyle ToolbarButtonLeft;
-        public static readonly GUIStyle ToolbarButtonResizable;
+        public static readonly GUIStyle ToolbarButtonCentered;
 
         // --- Widgets
 
@@ -76,22 +76,32 @@ namespace HierarchyDecorator
                 fixedWidth = 0,
             };
 
+#if UNITY_2019_3_OR_NEWER
             ToolbarButtonLeft = new GUIStyle("ToolbarButtonLeft")
             {
+                fixedHeight = 0,
                 alignment = TextAnchor.MiddleLeft,
             };
-
-            ToolbarButtonResizable = new GUIStyle(ToolbarButtonLeft)
+#else
+            ToolbarButtonLeft = new GUIStyle("ToolbarButton")
             {
-                fixedWidth = 0,
-                fixedHeight = 0,
+                fixedHeight = 16,
+                alignment = TextAnchor.MiddleLeft,
+            };
+#endif
+
+            ToolbarButtonCentered = new GUIStyle(ToolbarButtonLeft)
+            {
                 alignment = TextAnchor.MiddleCenter
             };
 
             BoxHeader = new GUIStyle(GUI.skin.box)
             {
-#if UNITY_2019_1_OR_NEWER
+#if UNITY_2019_3_OR_NEWER
                 stretchHeight = true,
+                padding = new RectOffset(0, 0, 0, 0),
+#else
+                padding = new RectOffset(0, 0, 1, 2),
 #endif
                 stretchWidth = true,
 
@@ -105,8 +115,7 @@ namespace HierarchyDecorator
                     textColor = EditorStyles.label.normal.textColor,
                 },
 
-                margin = new RectOffset(0,0,0,0),
-                padding = new RectOffset(0,0,0,0)
+                margin = new RectOffset(0, 0, 0, 0),
             };
 
             TabBackground = new GUIStyle (EditorStyles.helpBox)
@@ -189,7 +198,7 @@ namespace HierarchyDecorator
                 margin = new RectOffset(1, 1, 1, 1)
             };
 
-            LargeButtonSmallTextStyle = new GUIStyle (EditorStyles.miniButton)
+            LargeButtonSmallTextStyle = new GUIStyle(EditorStyles.miniButton)
             {
                 fixedHeight = 32f,
                 fontSize = 12,

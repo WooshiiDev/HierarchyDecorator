@@ -14,10 +14,8 @@ namespace HierarchyDecorator
 
 #if UNITY_6000_4_OR_NEWER
         private static Dictionary<EntityId, HierarchyItem> lookup = new Dictionary<EntityId, HierarchyItem>();
-        public static IReadOnlyDictionary<EntityId, HierarchyItem> Items => lookup;
 #else
         private static Dictionary<int, HierarchyItem> lookup = new Dictionary<int, HierarchyItem>();
-        public static IReadOnlyDictionary<int, HierarchyItem> Items => lookup;
 #endif
         public static int Count => lookup.Count;
         private static Settings s_Settings => HierarchyDecorator.Settings;
@@ -50,6 +48,7 @@ namespace HierarchyDecorator
         public static void Initialize()
         {
             lookup.Clear();
+
 
 #if UNITY_6000_4_OR_NEWER
             EditorApplication.hierarchyWindowItemByEntityIdOnGUI -= OnGUI;
@@ -156,7 +155,7 @@ namespace HierarchyDecorator
         private static bool TryGetValidInstance(int id, out HierarchyItem item)
 #endif
         {
-#if UNITY_6000_4_OR_NEWER
+#if UNITY_6000_3_OR_NEWER
             GameObject instance = EditorUtility.EntityIdToObject(id) as GameObject;
 #else
             GameObject instance = EditorUtility.InstanceIDToObject(id) as GameObject;
@@ -183,12 +182,12 @@ namespace HierarchyDecorator
                 item = new HierarchyItem(id, instance);
                 lookup.Add(id, item);
             }
-            else
+            else 
+            if (item.Transform == null) // Fix broken references caused by attaching uGUI components.
             {
-                // Fix broken references caused by attaching uGUI components.
-                if (item.Transform == null)
-                    item.Transform = instance.transform;
+                item.Transform = instance.transform;
             }
+
             return item;
         }
 

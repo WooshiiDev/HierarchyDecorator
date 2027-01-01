@@ -15,7 +15,7 @@ namespace HierarchyDecorator
 
             if (hasStyle)
             {
-                DrawTwoToneContent(rect, item.GameObject, settings);
+                DrawTwoToneContent(rect, item, settings);
                 hasStyle = true;
             }
 
@@ -27,7 +27,7 @@ namespace HierarchyDecorator
             {
                 Rect styleRect = (item.HasParent)
                     ? rect
-                    : GetActualHierarchyWidth(rect);
+                    : GetActualHierarchyWidth(rect, item.IsPrefab);
 
                 HierarchyGUI.DrawHierarchyStyle(prefix, styleRect, rect, displayName);
                 hasStyle = true;
@@ -74,28 +74,34 @@ namespace HierarchyDecorator
 
         // Rect GUI
 
-        private void DrawTwoToneContent(Rect rect, GameObject instance, Settings _settings)
+        private void DrawTwoToneContent(Rect rect, HierarchyItem item, Settings _settings)
         {
-            Rect twoToneRect = GetActualHierarchyWidth (rect);
+            Rect twoToneRect = GetActualHierarchyWidth (rect, HasPrefabModifications(item));
             var color = _settings.styleData.GetColorMode(EditorGUIUtility.isProSkin);
 
             Handles.DrawSolidRectangleWithOutline (twoToneRect, color.GetColor(twoToneRect), Color.clear);
-            HierarchyGUI.DrawStandardContent (rect, instance);
+            HierarchyGUI.DrawStandardContent (rect, item.GameObject);
         }
 
         // Helpers
 
-        private Rect GetActualHierarchyWidth(Rect rect)
+        private Rect GetActualHierarchyWidth(Rect rect, bool isModifiedPrefab)
         {
+#if UNITY_2019_3_OR_NEWER
             rect.width += rect.x;
-
-#if UNITY_2019_1_OR_NEWER
             rect.x = 32f;
+
+            if (isModifiedPrefab)
+            {
+                rect.xMin += 2f;
+            }
+#elif UNITY_2019_1_OR_NEWER
+            rect.x = 16f;
+            rect.width += 48f;
 #else
-            rect.x = 0;
+            rect.x = 32f;
             rect.width += 32f;
 #endif
-
             return rect;
         }
 
@@ -107,6 +113,26 @@ namespace HierarchyDecorator
             rect.x -= 14f;
 
             return rect;
+        }
+
+        private bool HasPrefabModifications(HierarchyItem item)
+        {
+#if !UNITY_2019_3_OR_NEWER
+            return false;
+#else
+
+            if (!item.IsPrefab)
+            {
+                return false;
+            }
+
+            if (PrefabUtility.HasPrefabInstanceAnyOverrides(item.GameObject, false))
+            {
+                return true;
+            }
+
+            return item.PrefabInfo == PrefabInfo.Root && PrefabUtility.GetPrefabInstanceStatus(item.GameObject) == PrefabInstanceStatus.MissingAsset;
+#endif
         }
     }
 }

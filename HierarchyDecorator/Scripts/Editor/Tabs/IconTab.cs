@@ -74,21 +74,19 @@ namespace HierarchyDecorator
 
         private static class Icons
         {
+#if UNITY_2019_3_OR_NEWER
             public static readonly GUIContent Menu = EditorGUIUtility.IconContent("d__Popup");
-            public static readonly GUIContent Picker = EditorGUIUtility.IconContent("d_Button Icon");
-
-            public static readonly GUIContent AddComponent = EditorGUIUtility.IconContent("d_Toolbar Plus");
-            public static readonly GUIContent DeleteComponent = EditorGUIUtility.IconContent("d_TreeEditor.Trash");
-
             public static readonly GUIContent EnableAll = EditorGUIUtility.IconContent("d_scenevis_visible_hover@2x");
             public static readonly GUIContent DisableAll = EditorGUIUtility.IconContent("d_SceneViewVisibility@2x");
-
-#if UNITY_2019_1_OR_NEWER
             private static readonly GUIContent WarningGUI = new GUIContent(EditorGUIUtility.IconContent("warning"));
 #else
+            public static readonly GUIContent Menu = EditorGUIUtility.IconContent("Icon Dropdown");
+            public static readonly GUIContent EnableAll = EditorGUIUtility.IconContent("visibilityon.png");
+            public static readonly GUIContent DisableAll = EditorGUIUtility.IconContent("visibilityoff.png");
             private static readonly GUIContent WarningGUI = EditorGUIUtility.IconContent("console.warnicon");
 #endif
 
+            public static readonly GUIContent AddComponent = EditorGUIUtility.IconContent("d_Toolbar Plus");
             public static readonly GUIContent EmptyComponent = new GUIContent("<No Component>", WarningGUI.image);
         }
 
@@ -336,7 +334,9 @@ namespace HierarchyDecorator
             }
             GUILayout.FlexibleSpace();
 
+#if UNITY_2019_3_OR_NEWER
             DrawBorder(rect);
+#endif
 
             EditorGUILayout.EndVertical();
         }
@@ -391,7 +391,7 @@ namespace HierarchyDecorator
             searchText = EditorGUILayout.TextField(searchText, Style.ToolbarTextField);
 
             bool isExcluded = groupNames[categoryIndex] == "Excluded";
-            if (GUILayout.Button(Labels.ENABLE_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.ENABLE_LABEL, Style.ToolbarButtonCentered))
             {
                 foreach (IconInfo icon in icons)
                 {
@@ -408,7 +408,7 @@ namespace HierarchyDecorator
                 }
             }
 
-            if (GUILayout.Button(Labels.DISABLE_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.DISABLE_LABEL, Style.ToolbarButtonCentered))
             {
                 foreach (IconInfo icon in icons)
                 {
@@ -726,7 +726,10 @@ namespace HierarchyDecorator
 
             header.x -= 3f;
             header.width += 3;
+
+#if UNITY_2019_3_OR_NEWER
             DrawBorder(header);
+#endif
 
             return isExpanded;
         }
@@ -819,7 +822,7 @@ namespace HierarchyDecorator
                     }
                 }
 
-                if (GUILayout.Button(Labels.DELETE_COMPONENT_LABEL, Style.ToolbarButtonResizable, GUILayout.Width(deleteWidth)))
+                if (GUILayout.Button(Labels.DELETE_COMPONENT_LABEL, Style.ToolbarButtonCentered, GUILayout.Width(deleteWidth)))
                 {
                     group.Remove(component);
                     EditorUtility.SetDirty(settings);
@@ -833,7 +836,7 @@ namespace HierarchyDecorator
         {
             Rect buttonRect = EditorGUILayout.BeginHorizontal();
 
-            if (GUILayout.Button(Labels.ADD_GROUP_LABEL, Style.ToolbarButtonResizable))
+            if (GUILayout.Button(Labels.ADD_GROUP_LABEL, Style.ToolbarButtonCentered))
             {
                 // Create new group
 
